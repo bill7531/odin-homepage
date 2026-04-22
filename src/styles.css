@@ -1,0 +1,176 @@
+
+
+*{
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    position: relative; /* This is the anchor for the background */
+    padding: 60px 40px 100px; /* Increased bottom padding to account for the slant */
+    overflow: visible; 
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(15deg, #ffffff, #165baa);
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+    z-index: -1; /* Pushes the clipped shape behind your text */
+}
+
+body{
+    font-family: Arial, sans-serif;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+main{
+    padding: 40px;
+}
+
+footer{
+    padding: 40px;
+    background: linear-gradient(85deg, #ffffff, #165baa);
+    display: flex;
+    gap: 20px;
+}
+h1{
+    color: #333;
+    margin: 0;
+    padding: 0;
+    font-weight: bold
+}
+
+h2{
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+a, i{
+    color: #000;
+    text-decoration: none;
+}
+a:hover, i:hover{
+    transform: scale(1.1);
+}
+.headshot{
+  min-width: 300px;
+  min-height: 300px;
+  background-image: url('./cat-small.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+
+
+.about{
+    
+    margin: 20px 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: #333 3px 4px 8px;
+    background-color: #fff;
+    z-index: 1;
+}
+
+.socials{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+footer .socials{
+    justify-content: left;
+}
+
+.project-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px 0;
+    
+    justify-content: space-between;
+}
+.project{
+    flex: 1 1 250px;
+    max-height: 300px;
+    padding: 10px;
+    border-radius: 3%;
+    display: grid;
+    grid-template-rows: 7fr 1fr 3fr;
+    box-shadow: #333 3px 4px 8px;
+}
+
+.project-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;    
+    padding:10px;
+}
+
+.project-image{
+    background-color: #ccc;
+    border-radius: 3%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2em;
+    color: #333;
+}
+
+.project>p{
+    padding: 10px;
+    margin: 0;
+}
+
+.contact-image{
+    
+    background-image: url('./cat-medium.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    flex: 1 1 300px;
+    max-height: 500px;
+    min-height: 300px;
+}
+
+@media (max-width: 320px){
+    header{
+        flex-direction: column;
+
+    }
+    footer{
+        flex-direction: column;
+    }
+    .contact-image{
+        min-width: 80vw;
+        min-height: 80vw;
+    }
+
+}
+
+@media(320px < width < 1920px){
+    header{
+        flex-direction: column;
+
+    }
+    .headshot{
+    width: 80vw;
+    max-width: 1000px;
+  background-image: url('./cat-large.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+}
